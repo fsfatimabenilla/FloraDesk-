@@ -23,9 +23,9 @@
 
                 <nav class="hidden md:block">
                     <ul class="flex items-center gap-8">
-                        <li><a href="#" class="text-green-800 font-semibold border-b-2 border-green-700 pb-1">Dashboard</a></li>
-                        <li><a href="#" class="text-stone-600 hover:text-green-700">Plantes</a></li>
-                        <li><a href="#" class="text-stone-600 hover:text-green-700">Météo</a></li>
+                        <li><a href="#dashboard" class="text-green-800 font-semibold border-b-2 border-green-700 pb-1">Dashboard</a></li>
+                        <li><a href="#plantes" class="text-stone-600 hover:text-green-700">Plantes</a></li>
+                        <li><a href="#meteo" class="text-stone-600 hover:text-green-700">Météo</a></li>
                     </ul>
                 </nav>
 
@@ -46,9 +46,161 @@
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6">
+   
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
 
-    </main>
+    <!-- DASHBOARD -->
+    <section id="">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-green-900">Dashboard</h2>
+            <p class="text-stone-500 mt-2">Bienvenue dans votre espace FloraDesk 🌱</p>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                <p class="text-stone-500">Total des plantes</p>
+                <h3 class="text-3xl font-bold text-green-800 mt-3">125</h3>
+                <p class="text-sm text-green-600 mt-2">🌱 Plantes enregistrées</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                <p class="text-stone-500">Catégories</p>
+                <h3 class="text-3xl font-bold text-green-800 mt-3">8</h3>
+                <p class="text-sm text-stone-500 mt-2">Types de plantes</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                <p class="text-stone-500">Stock disponible</p>
+                <h3 class="text-3xl font-bold text-green-800 mt-3">450</h3>
+                <p class="text-sm text-green-600 mt-2">Plantes disponibles</p>
+            </div>
+
+        </div>
+    </section>
+   
+    <!-- PLANTES -->
+    <section id="plantes">
+
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+            <div>
+                <h2 class="text-3xl font-bold text-green-900">Mes Plantes</h2>
+                <p class="text-stone-500 mt-2">Gérer votre collection de plantes</p>
+            </div>
+
+            <button class="bg-green-800 hover:bg-green-900 text-white px-5 py-3 rounded-xl">
+                + Ajouter une plante
+            </button>
+        </div>
+
+        <!-- Recherche et filtres -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm mb-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <input type="search" placeholder=" Rechercher une plante..."
+                class="border border-stone-200 rounded-xl px-4 py-3 outline-none focus:border-green-600 sm:col-span-2">
+
+            <select class="border border-stone-200 rounded-xl px-4 py-3 bg-white">
+              <option value="all">Toutes les catégories</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Ornementale">Ornementale</option>
+            </select>
+
+            <select class="border border-stone-200 rounded-xl px-4 py-3 bg-white">
+              <option value="name-asc">Nom (A → Z)</option>
+              <option value="name-desc">Nom (Z → A)</option>
+              <option value="price-asc">Prix (croissant)</option>
+              <option value="price-desc">Prix (décroissant)</option>
+              <option value="qty-asc">Quantité (croissant)</option>
+              <option value="qty-desc">Quantité (décroissant)</option>
+            </select>
+
+        </div>
+
+        <!-- Cartes des plantes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100">
+                <img src="image/plante1.jpg" alt="Monstera" class="w-full h-52 object-contain">
+
+                <div class="p-5">
+                    <div class="flex justify-between items-center gap-2">
+                        <h3 class="text-xl font-bold text-green-900">Monstera</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">Intérieur</span>
+                    </div>
+
+                    <p class="text-stone-500 mt-3">Prix : 120 DH</p>
+                    <p class="text-stone-500 mt-1">Stock : 25 unités</p>
+                    <p class="text-green-600 text-sm mt-2">✓ Disponible</p>
+
+                     <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
+              <button
+                type="button" class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700  hover:bg-stone-50 ">
+                Modifier
+              </button>
+              <button
+                type="button" class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
+                Supprimer</button>
+            </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-100">
+                <img src="image/plante2.jpg" alt="Ficus" class="w-full h-52 object-contain">
+
+                <div class="p-5">
+                    <div class="flex justify-between items-center gap-2">
+                        <h3 class="text-xl font-bold text-green-900">Ficus</h3>
+                        <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">Intérieur</span>
+                    </div>
+
+                    <p class="text-stone-500 mt-3">Prix : 90 DH</p>
+                    <p class="text-stone-500 mt-1">Stock : 15 unités</p>
+                    <p class="text-green-600 text-sm mt-2">✓ Disponible</p>
+
+            <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
+              <button
+                type="button" class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700  hover:bg-stone-50 ">
+                Modifier
+              </button>
+              <button
+                type="button" class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
+                Supprimer</button>
+            </div>
+
+          </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+     <section id="meteo" >
+        <div class="m-8">
+            <h2 class="text-3xl font-bold text-green-900">Météo Agricole</h2>
+            <p class="text-stone-500 mt-2">Suivez les conditions météorologiques de votre région</p>
+            <input type="search" placeholder="saisir une ville..."
+              class="w-full m-2 rounded-xl border border-stone-300 bg-white  py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none sm:w-48" >
+        </div>
+
+        <!-- Météo actuelle -->
+        <div class="bg-green-900 text-white rounded-3xl p-6 sm:p-6 mb-7">
+            <div class="flex flex-wrap justify-between items-center gap-6">
+                <div>
+                    <p class="text-green-200">📍Safi, Maroc</p>
+                    <h3 class="text-2xl font-semibold mt-3">Aujourd'hui</h3>
+                </div>
+
+                <div class="text-center">
+                    <span class="text-6xl">🌤️</span>
+                    <p class="text-5xl ">23°C</p>
+                </div>  
+     </section>
+
+</main>
 
     <footer class="bg-white border-t border-stone-200 mt-10 sm:mt-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 text-center">
