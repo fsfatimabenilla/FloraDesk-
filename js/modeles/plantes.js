@@ -33,8 +33,16 @@ export async function afficherPlantes() {
         listePlantes.innerHTML += `
             <div class="bg-white rounded-2xl shadow-sm border border-stone-100">
 
-                <img src="${plante.image}" alt="${plante.name}"
-                     class="w-full h-52 object-contain">
+            <div class="relative">
+                    <img src="${plante.image}" alt="${plante.name}"
+                         class="w-full h-52 object-contain">
+
+                    ${plante.quantity <= 5 ? `
+                        <span class="absolute top-2 right-2 bg-red-500  px-3 py-1 rounded-full">
+                            Stock critique
+                        </span>
+                    ` : ""}
+                </div>
 
                 <div class="p-5">
 
@@ -51,6 +59,7 @@ export async function afficherPlantes() {
                     <p class="text-stone-500 mt-3">
                         Prix : ${plante.price} DH
                     </p>
+
 
                     <p class="text-stone-500 mt-1">
                         Stock : ${plante.quantity} unités
