@@ -1,8 +1,9 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
    message ,messageSuc
  } from "./donnes_initial.js";
+ import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
-let plantes = [];
+export let plantes = [];
 let charge = false ;
 
 export function ouvrirModale(){
@@ -61,6 +62,7 @@ export async function afficherPlantes() {
             </div>
         `;
     });
+    KPIs();
 }
 
 export function addPlante(add) {
@@ -94,6 +96,7 @@ export function addPlante(add) {
     };
     console.log(nvPlante);
     plantes.unshift(nvPlante);
+    KPIs();
     afficherPlantes();
 
     messageSuc.textContent = "Plante ajoutée avec succès !";

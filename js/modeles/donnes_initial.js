@@ -12,3 +12,8 @@ export const img = document.querySelector("#img");
 export const message = document.querySelector("#message");
 export const messageSuc = document.querySelector("#message-suc");
 export const listePlantes = document.querySelector("#liste-plantes");
+
+export const reference = document.querySelector("#ref");
+export const qteGlobal = document.querySelector("#qte-global");
+export const valeurFinance = document.querySelector("#val-finance");
+
