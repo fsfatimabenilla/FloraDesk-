@@ -1,5 +1,5 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
-   message ,messageSuc
+   message ,messageSuc , mssgPriceError, mssgQteError
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
@@ -14,6 +14,8 @@ export function fermerModale() {
   modale.classList.add("hidden");
   modale.classList.remove("flex");
   message.textContent = "";
+  mssgPriceError.textContent ="";
+  mssgQteError.textContent ="";
 }
 
 
@@ -66,6 +68,16 @@ export async function afficherPlantes() {
 }
 
 export function addPlante(add) {
+    const regex = /^\d+(\.\d+)?$/;
+    if(!regex.test(prix.value)){
+        mssgPriceError.textContent = "Le prix doit être positif";
+        return;
+    }
+     if(!regex.test(qte.value)){
+        mssgQteError.textContent = "La Quantité doit être positif";
+        return ;
+    }
+
     add.preventDefault();
     if(
         nom.value.trim() === "" ||

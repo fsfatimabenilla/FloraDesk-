@@ -9,8 +9,12 @@ export const cat = document.querySelector("#cat");
 export const prix = document.querySelector("#prix");
 export const qte = document.querySelector("#qte");
 export const img = document.querySelector("#img");
+
 export const message = document.querySelector("#message");
 export const messageSuc = document.querySelector("#message-suc");
+export const mssgPriceError = document.querySelector("#mssgPrice-err");
+export const mssgQteError = document.querySelector("#mssgQte-err");
+
 export const listePlantes = document.querySelector("#liste-plantes");
 
 export const reference = document.querySelector("#ref");
