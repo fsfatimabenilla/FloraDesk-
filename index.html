@@ -6,52 +6,55 @@
     <title>FloraDesk</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/modeles/main.js" type="module" ></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-stone-50 min-h-screen flex flex-col">
 
-    <header class="bg-olive-300 border-b border-stone-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-            <div class="flex items-center justify-between">
+<header class="fixed top-0 left-0 w-full z-50 bg-olive-300 border-b border-stone-200">    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
 
-                <div class="flex items-center gap-3">
-                    <img src="image/plantes.jpg" alt="Plantes" class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover">
+        <input type="checkbox" id="menu-toggle" class="peer hidden">
 
-                    <h1 class="text-2xl font-bold text-green-900">
-                        Flora<span class="text-green-600">Desk</span>
-                    </h1>
-                </div>
+        <div class="flex items-center justify-between">
 
-                <nav class="hidden md:block">
-                    <ul class="flex items-center gap-8">
-                        <li><a href="#dashboard" class="text-green-800 font-semibold border-b-2 border-green-700 pb-1">Dashboard</a></li>
-                        <li><a href="#plantes" class="text-stone-600 hover:text-green-700">Plantes</a></li>
-                        <li><a href="#meteo" class="text-stone-600 hover:text-green-700">Météo</a></li>
-                    </ul>
-                </nav>
+            <div class="flex items-center gap-3">
+                <img src="image/plantes.jpg" alt="Plantes"
+                     class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl object-cover">
 
-                <button class="md:hidden text-green-900 text-3xl">
-                    ☰
-                </button>
-
+                <h1 class="text-2xl font-bold text-green-900">
+                    Flora<span class="text-green-600">Desk</span>
+                </h1>
             </div>
 
-            <nav class="hidden md:hidden mt-4 border-t border-green-800/20 pt-4">
-                <ul class="flex flex-col gap-4">
-                    <li><a href="#" class="block text-green-800 font-semibold">Dashboard</a></li>
-                    <li><a href="#" class="block text-stone-600 hover:text-green-700">Plantes</a></li>
-                    <li><a href="#" class="block text-stone-600 hover:text-green-700">Météo</a></li>
+            <nav class="hidden md:block">
+                <ul class="flex items-center gap-8">
+                    <li><a href="#dashboard" class="l-dash">Dashboard</a></li>
+                    <li><a href="#plantes" class="l-plante">Plantes</a></li>
+                    <li><a href="#meteo" class="l-meteo">Météo</a></li>
                 </ul>
             </nav>
 
+            <label for="menu-toggle" class="md:hidden cursor-pointer text-green-900 text-3xl">
+                ☰
+            </label>
         </div>
-    </header>
+
+        <nav class="hidden peer-checked:block md:hidden mt-4 border-t border-green-800/20 pt-4">
+            <ul class="flex flex-col gap-4">
+                <li><a href="#dashboard" class="l-dash">Dashboard</a></li>
+                <li><a href="#plantes" class="l-plante">Plantes</a></li>
+                <li><a href="#meteo" class="l-meteo">Météo</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
 
    
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
-
+<main class="flex-1 max-w-7xl w-full mx-auto pt-24 px-4 sm:px-6 py-8">
     <!-- DASHBOARD -->
-    <section id="">
+    <section id="dashboard">
         <div class="mb-8">
             <h2 class="text-3xl font-bold text-green-900">Dashboard</h2>
             <p class="text-stone-500 mt-2">Bienvenue dans votre espace FloraDesk 🌱</p>
