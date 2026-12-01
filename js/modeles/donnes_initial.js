@@ -3,4 +3,12 @@ export const ouvrir = document.querySelector("#ouvrir");
 export const fermer = document.querySelector("#fermer");
 export const annuler = document.querySelector("#annuler");
 
+export const formulaire = document.querySelector("#formulaire");
+export const nom = document.querySelector("#nom");
+export const cat = document.querySelector("#cat");
+export const prix = document.querySelector("#prix");
+export const qte = document.querySelector("#qte");
+export const img = document.querySelector("#img");
+export const message = document.querySelector("#message");
+export const messageSuc = document.querySelector("#message-suc");
 export const listePlantes = document.querySelector("#liste-plantes");

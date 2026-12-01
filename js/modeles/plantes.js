@@ -1,5 +1,9 @@
-import { modale , listePlantes } from "./donnes_initial.js";
+import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
+   message ,messageSuc
+ } from "./donnes_initial.js";
 import { getPlantes } from "../api/chPlantes.js";
+let plantes = [];
+let charge = false ;
 
 export function ouvrirModale(){
     modale.classList.remove("hidden");
@@ -8,11 +12,16 @@ export function ouvrirModale(){
 export function fermerModale() {
   modale.classList.add("hidden");
   modale.classList.remove("flex");
+  message.textContent = "";
 }
 
+
+
 export async function afficherPlantes() {
-    const plantes = await getPlantes();
-    console.log(plantes);
+    if(!charge){
+        plantes = await getPlantes();
+        charge = true;
+    }
 
     listePlantes.innerHTML = "";
 
@@ -52,4 +61,47 @@ export async function afficherPlantes() {
             </div>
         `;
     });
+}
+
+export function addPlante(add) {
+    add.preventDefault();
+    if(
+        nom.value.trim() === "" ||
+        cat.value === "" ||
+        prix.value === "" ||
+        qte.value === "" ||
+        img.files.length  === 0
+    ){
+       message.textContent = "remplir tus les champs !";
+        message.className = "text-sm font-semibold text-red-600";
+        return; 
+    }
+
+    const pic = img.files[0];
+    let image = "";
+
+    if (pic) {
+        image = URL.createObjectURL(pic);
+    }
+
+    const nvPlante = {
+        id: Date.now(),
+        name: nom.value.trim(),
+        category: cat.value,
+        price: Number(prix.value),
+        quantity: Number(qte.value),
+        image: image
+    };
+    console.log(nvPlante);
+    plantes.unshift(nvPlante);
+    afficherPlantes();
+
+    messageSuc.textContent = "Plante ajoutée avec succès !";
+    messageSuc.className = "text-sm font-semibold text-green-700";
+    formulaire.reset();
+
+    setTimeout(() => {
+        messageSuc.textContent = "";
+    }, 3000);
+    fermerModale();
 }

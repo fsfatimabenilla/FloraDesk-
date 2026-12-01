@@ -86,7 +86,7 @@
    
     <!-- PLANTES -->
     <section id="plantes">
-
+ <p id="message-suc" class="text-sm font-semibold hidden"></p>
         <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
             <div>
                 <h2 class="text-3xl font-bold text-green-900">Mes Plantes</h2>
@@ -119,13 +119,14 @@
 
         </div>
 
+        <p id="message" class="text-sm font-semibold"></p>
         <form id="formulaire" class="p-6 gap-4">
             <div>
                 <label class="block text-sm font-semibold text-stone-700 mb-2">
                     Nom de la plante
                 </label>
 
-                <input type="text" class="w-full border border-stone-200 rounded-xl px-4 py-3 outline-none ">
+                <input id="nom" type="text" class="w-full border border-stone-200 rounded-xl px-4 py-3 outline-none ">
             </div>
 
             <div>
@@ -133,7 +134,7 @@
                     Catégorie
                 </label>
 
-                <select
+                <select id="cat"
                     class="w-full border border-stone-200 rounded-xl px-4 py-3 bg-white outline-none ">
                     <option value="">Toutes les catégories</option>
               <option>Plante d'intérieur</option>
@@ -151,7 +152,7 @@
                         Prix (DH)
                     </label>
 
-                    <input type="number" placeholder="Ex : 120"
+                    <input id="prix" type="number" min="0"
                         class="w-full border border-stone-200 rounded-xl px-4 py-3 outline-none">
                 </div>
 
@@ -160,7 +161,8 @@
                         Quantité en stock
                     </label>
 
-                    <input type="number"  class="w-full border border-stone-200 rounded-xl px-4 py-3 outline-none ">
+                    <input id="qte" type="number"  min="0"
+                    class="w-full border border-stone-200 rounded-xl px-4 py-3 outline-none ">
                 </div>
 
             </div>
@@ -170,7 +172,7 @@
                     Image de la plante
                 </label>
 
-                <input type="file" accept="image/*"
+                <input id="img" type="file" accept="image/*"
                     class="w-full text-sm text-stone-500 border border-stone-200 rounded-xl p-3">
             </div>
             <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-4">
