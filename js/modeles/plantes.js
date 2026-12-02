@@ -298,3 +298,14 @@ export function recherch(value) {
     initPagination();
     afficherPlantes();
 }
+
+export function filtrerPlantes(nom, categorie) {
+    planteCopie = plantes.filter(p => {
+        const rechercheNom = p.name.toLowerCase().includes(nom.toLowerCase());
+        const rechercheCategorie = categorie === "" || p.category.toLowerCase() === categorie.toLowerCase();
+        return rechercheNom && rechercheCategorie;
+    });
+
+    initPagination();
+    afficherPlantes();
+}

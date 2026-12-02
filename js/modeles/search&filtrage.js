@@ -42,3 +42,7 @@ export function initPagination() {
 export function searchPlantes(plantes, value) {
     return plantes.filter(p => p.name.toLowerCase().includes(value.toLowerCase()));
 }
+
+export function filtrerParCategorie(plantes, categorie) {
+    return plantes.filter(p =>p.category.toLowerCase() === categorie.toLowerCase());
+}
