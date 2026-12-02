@@ -5,6 +5,9 @@ import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
+import { getPlantesPage, afficherPagination, initPagination
+} from "./search&filtrage.js";
+
 export let plantes = [];
 export let planteCopie = [];
 let planteModifier = null ;
@@ -38,7 +41,7 @@ export async function afficherPlantes() {
 
     listePlantes.innerHTML = "";
 
-    planteCopie.slice(0, 20).forEach(plante => {
+    getPlantesPage(planteCopie).forEach(plante => {
 
         listePlantes.innerHTML += `
             <div class="bg-white rounded-2xl shadow-sm border border-stone-100">
@@ -100,6 +103,7 @@ export async function afficherPlantes() {
             </div>
         `;
     });
+    afficherPagination(planteCopie.length, afficherPlantes);
     KPIs(planteCopie);
 }
 
@@ -186,6 +190,7 @@ if (!regexNom.test(nom.value.trim())) {
     };
 
     planteCopie.unshift(nvPlante);
+    initPagination();
     formulaire.reset();
     fermerModale();
     afficherPlantes();
