@@ -91,7 +91,7 @@ export async function afficherPlantes() {
               </button>
 
               <button
-                type="button" class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
+                type="button" data-id="${plante.id}" class="btn-supprimer rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
                 Supprimer</button>
 
             </div>
@@ -213,4 +213,66 @@ export function updatePlante(id) {
     btnValide.textContent = "Modifier";
 
     ouvrirModale();
+}
+
+export function deletModal(plante) {
+
+    // Modal
+    const modal = document.createElement("div");
+    modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4";
+
+    const contenu = document.createElement("div");
+    contenu.className = "w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-xl";
+
+    const title = document.createElement("h2");
+    title.className = "text-xl font-bold text-green-900";
+    title.textContent = "Supprimer cette plante";
+
+    const messageModal = document.createElement("p");
+    messageModal.className = "text-sm text-slate-600";
+    messageModal.textContent = `Voulez-vous vraiment supprimer ${plante.name} ?`;
+
+    // Buttons
+    const cntBtn = document.createElement("div");
+    cntBtn.className = "flex justify-end gap-2";
+
+    const annuleBtn = document.createElement("button");
+    annuleBtn.className = "rounded-xl border px-4 py-2";
+    annuleBtn.textContent = "Annuler";
+    annuleBtn.type = "button";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "rounded-xl bg-red-500 px-4 py-2 text-white";
+    deleteBtn.textContent = "Supprimer";
+    deleteBtn.type = "button";
+
+    cntBtn.append(annuleBtn, deleteBtn);
+    contenu.append(title, messageModal, cntBtn);
+    modal.append(contenu);
+
+    document.body.append(modal);
+
+    // Annuler
+    annuleBtn.addEventListener("click", () => {
+        modal.remove();
+    });
+
+    // Confirmer la suppression
+    deleteBtn.addEventListener("click", () => {
+
+        planteCopie = planteCopie.filter(
+            p => String(p.id) !== String(plante.id)
+        );
+
+        modal.remove();
+
+        afficherPlantes();
+
+        messageSuc.textContent = "Plante supprimée avec succès !";
+        messageSuc.className = "text-sm font-semibold text-green-700";
+
+        setTimeout(() => {
+            messageSuc.textContent = "";
+        }, 3000);
+    });
 }
