@@ -22,7 +22,7 @@ listePlantes.addEventListener("click", (e) => {
     const btn = e.target.closest(".btn-supprimer");
     if (!btn) return;
     const id = btn.dataset.id;
-    const plante = planteCopie.find(p => String(p.id) === String(id));
+    const plante = planteCopie.find(p => p.id === id);
     if (plante) {
         deletModal(plante);
     }
@@ -30,3 +30,4 @@ listePlantes.addEventListener("click", (e) => {
 });
 
 afficherPlantes();
+

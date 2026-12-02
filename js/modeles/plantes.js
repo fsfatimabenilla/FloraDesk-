@@ -261,11 +261,10 @@ export function deletModal(plante) {
     deleteBtn.addEventListener("click", () => {
 
         planteCopie = planteCopie.filter(
-            p => String(p.id) !== String(plante.id)
+            p => p.id !== plante.id
         );
 
         modal.remove();
-
         afficherPlantes();
 
         messageSuc.textContent = "Plante supprimée avec succès !";
