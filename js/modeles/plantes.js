@@ -1,5 +1,6 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
-   message ,messageSuc , mssgPriceError, mssgQteError , titleModal,btnValide
+   message ,messageSuc , mssgPriceError, mssgQteError , titleModal,btnValide,
+   mssgErr
    
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
@@ -21,6 +22,7 @@ export function fermerModale() {
     message.textContent = "";
     mssgPriceError.textContent = "";
     mssgQteError.textContent = "";
+    mssgErr.textContent = "";
 
     titleModal.textContent = "Ajouter une plante";
     btnValide.textContent = "Ajouter";
@@ -104,6 +106,13 @@ export async function afficherPlantes() {
 
 export function addPlante(add) {
     add.preventDefault();
+
+    const regexNom = /^[A-Za-zÀ-ÿ\s]+$/;
+
+if (!regexNom.test(nom.value.trim())) {
+    mssgErr.textContent = "Le nom doit contenir uniquement des lettres !";
+    return;
+}
 
     const regex = /^\d+(\.\d+)?$/;
     if (

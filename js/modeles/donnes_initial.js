@@ -14,6 +14,7 @@ export const message = document.querySelector("#message");
 export const messageSuc = document.querySelector("#message-suc");
 export const mssgPriceError = document.querySelector("#mssgPrice-err");
 export const mssgQteError = document.querySelector("#mssgQte-err");
+export const mssgErr = document.querySelector("#err-nom");
 
 export const listePlantes = document.querySelector("#liste-plantes");
 
