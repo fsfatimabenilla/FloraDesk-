@@ -1,34 +1,42 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
-   message ,messageSuc , mssgPriceError, mssgQteError
+   message ,messageSuc , mssgPriceError, mssgQteError , titleModal,btnValide
+   
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
 export let plantes = [];
+export let planteCopie = [];
+let planteModifier = null ;
+
 let charge = false ;
 
 export function ouvrirModale(){
     modale.classList.remove("hidden");
     modale.classList.add("flex");
+
 }
 export function fermerModale() {
-  modale.classList.add("hidden");
-  modale.classList.remove("flex");
-  message.textContent = "";
-  mssgPriceError.textContent ="";
-  mssgQteError.textContent ="";
-}
+    modale.classList.add("hidden");
+    modale.classList.remove("flex");
+    message.textContent = "";
+    mssgPriceError.textContent = "";
+    mssgQteError.textContent = "";
 
+    titleModal.textContent = "Ajouter une plante";
+    btnValide.textContent = "Ajouter";
+}
 
 
 export async function afficherPlantes() {
     if(!charge){
         plantes = await getPlantes();
+        planteCopie =  [...plantes];
         charge = true;
     }
 
     listePlantes.innerHTML = "";
 
-    plantes.slice(0, 20).forEach(plante => {
+    planteCopie.slice(0, 20).forEach(plante => {
 
         listePlantes.innerHTML += `
             <div class="bg-white rounded-2xl shadow-sm border border-stone-100">
@@ -66,46 +74,98 @@ export async function afficherPlantes() {
                     </p>
 
                     <p class="text-green-600 text-sm mt-2">
-                        ${plante.quantity > 0 ? "✓ Disponible" : "Indisponible"}
+                        ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
                     </p>
+
+                    <p class=" mt-1">
+                        category : ${plante.category} 
+                    </p>
+
+            <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
+
+              <button
+                type="button" data-id="${plante.id}"  class="btn-modifier flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700  hover:bg-stone-50 ">
+                Modifier
+              </button>
+
+              <button
+                type="button" class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
+                Supprimer</button>
+
+            </div>
 
                 </div>
             </div>
         `;
     });
-    KPIs();
+    KPIs(planteCopie);
 }
 
-export function addPlante(add) {
-    const regex = /^\d+(\.\d+)?$/;
-    if(!regex.test(prix.value)){
-        mssgPriceError.textContent = "Le prix doit être positif";
-        return;
-    }
-     if(!regex.test(qte.value)){
-        mssgQteError.textContent = "La Quantité doit être positif";
-        return ;
-    }
 
+export function addPlante(add) {
     add.preventDefault();
-    if(
+
+    const regex = /^\d+(\.\d+)?$/;
+    if (
         nom.value.trim() === "" ||
         cat.value === "" ||
         prix.value === "" ||
-        qte.value === "" ||
-        img.files.length  === 0
-    ){
-       message.textContent = "remplir tus les champs !";
-        message.className = "text-sm font-semibold text-red-600";
-        return; 
+        qte.value === ""
+    ) {
+        message.textContent = "Remplir tous les champs !";
+        return;
+    }
+
+    if (!regex.test(prix.value)) {
+        mssgPriceError.textContent = "Le prix doit être positif";
+        return;
+    }
+    if (!regex.test(qte.value)) {
+        mssgQteError.textContent = "La quantité doit être positive";
+        return;
+    }
+
+    // MODIFICATION
+    if (planteModifier !== null) {
+        const plante = planteCopie.find(
+            p => String(p.id) === String(planteModifier)
+        );
+
+        if (!plante) return;
+
+        plante.name = nom.value.trim();
+        plante.category = cat.value;
+        plante.price = Number(prix.value);
+        plante.quantity = Number(qte.value);
+
+        if (img.files.length > 0) {
+            plante.image = URL.createObjectURL(img.files[0]);
+        }
+
+        planteModifier = null;
+
+        formulaire.reset();
+        fermerModale();
+
+        afficherPlantes();
+
+        messageSuc.textContent = "Modification avec succès !";
+        messageSuc.className = "text-sm font-semibold text-green-700";
+
+        setTimeout(() => {
+            messageSuc.textContent = "";
+        }, 3000);
+
+        return;
+    }
+
+    // AJOUT
+    if (img.files.length === 0) {
+        message.textContent = "Choisir une image !";
+        return;
     }
 
     const pic = img.files[0];
-    let image = "";
-
-    if (pic) {
-        image = URL.createObjectURL(pic);
-    }
 
     const nvPlante = {
         id: Date.now(),
@@ -113,19 +173,35 @@ export function addPlante(add) {
         category: cat.value,
         price: Number(prix.value),
         quantity: Number(qte.value),
-        image: image
+        image: URL.createObjectURL(pic)
     };
-    console.log(nvPlante);
-    plantes.unshift(nvPlante);
-    KPIs();
+
+    planteCopie.unshift(nvPlante);
+    formulaire.reset();
+    fermerModale();
     afficherPlantes();
 
     messageSuc.textContent = "Plante ajoutée avec succès !";
     messageSuc.className = "text-sm font-semibold text-green-700";
-    formulaire.reset();
 
     setTimeout(() => {
         messageSuc.textContent = "";
     }, 3000);
-    fermerModale();
+}
+
+export function updatePlante(id) {
+    const plante = planteCopie.find(p => String(p.id) === String(id));
+    if (!plante) return;
+
+    planteModifier = plante.id;
+
+    nom.value = plante.name;
+    cat.value = plante.category;
+    prix.value = plante.price;
+    qte.value = plante.quantity;
+
+    titleModal.textContent = "Modifier une plante";
+    btnValide.textContent = "Modifier";
+
+    ouvrirModale();
 }

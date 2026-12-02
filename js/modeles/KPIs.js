@@ -1,14 +1,14 @@
 import { reference, qteGlobal , valeurFinance ,} from "./donnes_initial.js";
-import { plantes } from "./plantes.js";
+import { plantes , planteCopie } from "./plantes.js";
 
 export function KPIs(){
-    const references = plantes.filter(plante => plante.quantity > 0).length;
+    const references = planteCopie.filter(plante => plante.quantity > 0).length;
     
-    const quantite = plantes.reduce(
+    const quantite = planteCopie.reduce(
         (total,plante) => total +  plante.quantity , 0
 )
 
-const valeurFinanciale = plantes.reduce(
+const valeurFinanciale = planteCopie.reduce(
     (total,plante) => total + (plante.price) * (plante.quantity),0
 )
 const formattedMAD = new Intl.NumberFormat("fr-MA", {

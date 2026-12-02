@@ -21,3 +21,5 @@ export const reference = document.querySelector("#ref");
 export const qteGlobal = document.querySelector("#qte-global");
 export const valeurFinance = document.querySelector("#val-finance");
 
+export const titleModal = document.querySelector("#tit-modal");
+export const btnValide = document.querySelector("#ajouter");

@@ -11,7 +11,8 @@
 
 <body class="bg-stone-50 min-h-screen flex flex-col">
 
-<header class="fixed top-0 left-0 w-full z-50 bg-olive-300 border-b border-stone-200">    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+<header class="fixed top-0 left-0 w-full z-50 bg-olive-300 border-b border-stone-200">   
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
 
         <input type="checkbox" id="menu-toggle" class="peer hidden">
 
@@ -83,7 +84,6 @@
    
     <!-- PLANTES -->
     <section id="plantes">
- <p id="message-suc" class="text-sm font-semibold hidden"></p>
         <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
             <div>
                 <h2 class="text-3xl font-bold text-green-900">Mes Plantes</h2>
@@ -93,6 +93,7 @@
             <button type="button" id="ouvrir" class="bg-green-800 hover:bg-green-900 text-white px-5 py-3 rounded-xl">
                 + Ajouter une plante
             </button>
+             
               
 <!-- MODAL  -->
 <div id="modale" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -102,7 +103,7 @@
         <div class="flex items-center justify-between px-6 py-5 border-b border-stone-200">
 
             <div>
-                <h2 class="text-xl font-bold text-green-900">
+                <h2 id="tit-modal" class="text-xl font-bold text-green-900">
                     Ajouter une plante
                 </h2>
                 <p class="text-sm text-stone-500 mt-1">
@@ -222,6 +223,7 @@
 
         </div>
 
+        <p id="message-suc" class="text-sm font-semibold hidden"></p>
         <!-- Cartes des plantes -->
         <div id="liste-plantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
