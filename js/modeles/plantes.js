@@ -75,8 +75,8 @@ export async function afficherPlantes() {
                         Stock : ${plante.quantity} unités
                     </p>
 
-                    <p class="text-green-600 text-sm mt-2">
-                        ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
+                    <p class="${plante.quantity > 0 ? 'text-green-600' : 'text-red-600'} text-sm mt-2">
+                     ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
                     </p>
 
                     <p class=" mt-1">
@@ -256,7 +256,7 @@ export function deletModal(plante) {
     annuleBtn.addEventListener("click", () => {
         modal.remove();
     });
-
+     
     // Confirmer la suppression
     deleteBtn.addEventListener("click", () => {
 
@@ -265,6 +265,7 @@ export function deletModal(plante) {
         );
 
         modal.remove();
+
         afficherPlantes();
 
         messageSuc.textContent = "Plante supprimée avec succès !";
