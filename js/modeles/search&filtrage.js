@@ -1,4 +1,5 @@
-import { pagination } from "./donnes_initial.js";
+import { pagination , search } from "./donnes_initial.js";
+import { planteCopie , plantes , afficherPlantes } from "./plantes.js";
 
 let pageActuelle = 1;
 const plantesParPage = 15;
@@ -36,4 +37,8 @@ export function afficherPagination(total, callback) {
 
 export function initPagination() {
     pageActuelle = 1;
+}
+
+export function searchPlantes(plantes, value) {
+    return plantes.filter(p => p.name.toLowerCase().includes(value.toLowerCase()));
 }

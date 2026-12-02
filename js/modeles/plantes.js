@@ -5,7 +5,7 @@ import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
-import { getPlantesPage, afficherPagination, initPagination
+import { getPlantesPage, afficherPagination, initPagination , searchPlantes
 } from "./search&filtrage.js";
 
 export let plantes = [];
@@ -40,6 +40,17 @@ export async function afficherPlantes() {
     }
 
     listePlantes.innerHTML = "";
+    if (planteCopie.length === 0) {
+    listePlantes.innerHTML = `
+        <p class="text-center text-red-500  py-8">
+            Aucune plante trouvée !
+        </p>
+    `;
+
+    pagination.innerHTML = "";
+    KPIs(planteCopie);
+    return;
+}
 
     getPlantesPage(planteCopie).forEach(plante => {
 
@@ -280,4 +291,10 @@ export function deletModal(plante) {
             messageSuc.textContent = "";
         }, 3000);
     });
+}
+
+export function recherch(value) {
+    planteCopie = searchPlantes(plantes, value);
+    initPagination();
+    afficherPlantes();
 }

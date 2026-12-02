@@ -1,7 +1,10 @@
-import { ouvrir  , fermer , annuler  , formulaire ,listePlantes} from "./donnes_initial.js";
+import { ouvrir  , fermer , annuler  , formulaire ,listePlantes ,
+    search
+} from "./donnes_initial.js";
 import { fermerModale , ouvrirModale , afficherPlantes ,addPlante ,
-    updatePlante , deletModal , planteCopie
+    updatePlante , deletModal , planteCopie , recherch 
 } from "./plantes.js";
+import { initPagination, searchPlantes } from "./search&filtrage.js";
 // import { getPlantes } from "../api/chPlantes.js";
 
 fermer.addEventListener("click", fermerModale);
@@ -27,6 +30,10 @@ listePlantes.addEventListener("click", (e) => {
         deletModal(plante);
     }
 
+});
+
+search.addEventListener("input",  () =>{
+    recherch(search.value);
 });
 
 afficherPlantes();

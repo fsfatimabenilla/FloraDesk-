@@ -26,3 +26,4 @@ export const titleModal = document.querySelector("#tit-modal");
 export const btnValide = document.querySelector("#ajouter");
 
 export const pagination = document.querySelector("#pagination");
+export const search = document.querySelector("#recherche");
