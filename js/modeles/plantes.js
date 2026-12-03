@@ -93,9 +93,7 @@ export async function afficherPlantes() {
                      ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
                     </p>
 
-                    <p class=" mt-1">
-                        category : ${plante.category} 
-                    </p>
+
 
             <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
 
@@ -129,7 +127,7 @@ if (!regexNom.test(nom.value.trim())) {
     return;
 }
 
-    const regex = /^\d+(\.\d+)?$/;
+
     if (
         nom.value.trim() === "" ||
         cat.value === "" ||
@@ -140,6 +138,7 @@ if (!regexNom.test(nom.value.trim())) {
         return;
     }
 
+    const regex = /^\d+(\.\d+)?$/;
     if (!regex.test(prix.value)) {
         mssgPriceError.textContent = "Le prix doit être positif";
         return;

@@ -29,3 +29,12 @@ export const pagination = document.querySelector("#pagination");
 export const search = document.querySelector("#recherche");
 export const filtreCategorie = document.querySelector("#filtre-cat");
 export const triPlante = document.querySelector("#tri");
+
+export const weatherForm = document.querySelector("#form-meteo");
+export const cityInput = document.querySelector("#cherche-ville");
+export const mssgWeather = document.querySelector("#message-meteo");
+export const cityName = document.querySelector("#nom-ville");
+export const temperature = document.querySelector("#temperature");
+export const vente = document.querySelector("#vent");
+export const precipitations = document.querySelector("#precipitations");
+export const weatherSection = document.querySelector("#section-meteo");
