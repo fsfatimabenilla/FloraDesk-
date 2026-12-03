@@ -1,11 +1,11 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
    message ,messageSuc , mssgPriceError, mssgQteError , titleModal,btnValide,
-   mssgErr
+   mssgErr , pagination
    
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
-import { getPlantesPage, afficherPagination, initPagination , searchPlantes
+import { getPlantesPage, afficherPagination, initPagination , searchPlantes , trierPlante
 } from "./search&filtrage.js";
 
 export let plantes = [];
@@ -299,12 +299,15 @@ export function recherch(value) {
     afficherPlantes();
 }
 
-export function filtrerPlantes(nom, categorie) {
-    planteCopie = plantes.filter(p => {
+export function filtrerPlantes(nom, categorie, choix) {
+    const resultat = plantes.filter(p => {
         const rechercheNom = p.name.toLowerCase().includes(nom.toLowerCase());
+
         const rechercheCategorie = categorie === "" || p.category.toLowerCase() === categorie.toLowerCase();
         return rechercheNom && rechercheCategorie;
     });
+
+    planteCopie = trierPlante(resultat, choix);
 
     initPagination();
     afficherPlantes();

@@ -1,8 +1,8 @@
 import { ouvrir  , fermer , annuler  , formulaire ,listePlantes ,
-    search , filtreCategorie
+    search , filtreCategorie , triPlante
 } from "./donnes_initial.js";
 import { fermerModale , ouvrirModale , afficherPlantes ,addPlante ,
-    updatePlante , deletModal , planteCopie , recherch  , filtrerPlantes
+    updatePlante , deletModal , planteCopie   , filtrerPlantes
 } from "./plantes.js";
 // import { getPlantes } from "../api/chPlantes.js";
 
@@ -32,11 +32,15 @@ listePlantes.addEventListener("click", (e) => {
 });
 
 search.addEventListener("input", () => {
-    filtrerPlantes(search.value, filtreCategorie.value);
+    filtrerPlantes(search.value, filtreCategorie.value, triPlante.value);
 });
 
 filtreCategorie.addEventListener("change", () => {
-    filtrerPlantes(search.value, filtreCategorie.value);
+    filtrerPlantes(search.value, filtreCategorie.value, triPlante.value);
+});
+
+triPlante.addEventListener("change", () => {
+    filtrerPlantes(search.value, filtreCategorie.value, triPlante.value);
 });
 
 afficherPlantes();

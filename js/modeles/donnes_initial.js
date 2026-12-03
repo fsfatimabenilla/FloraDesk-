@@ -28,3 +28,4 @@ export const btnValide = document.querySelector("#ajouter");
 export const pagination = document.querySelector("#pagination");
 export const search = document.querySelector("#recherche");
 export const filtreCategorie = document.querySelector("#filtre-cat");
+export const triPlante = document.querySelector("#tri");

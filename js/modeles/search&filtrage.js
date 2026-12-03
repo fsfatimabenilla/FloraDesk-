@@ -46,3 +46,26 @@ export function searchPlantes(plantes, value) {
 export function filtrerParCategorie(plantes, categorie) {
     return plantes.filter(p =>p.category.toLowerCase() === categorie.toLowerCase());
 }
+
+export function trierPlante(liste,choix){
+    const res = [...liste];
+    switch(choix){
+        case "name-asc":
+            return res.sort((a,b)=>a.name.localeCompare(b.name));
+        case "name-desc":
+            return res.sort((a,b)=>b.name.localeCompare(a.name));    
+
+        case "price-asc" :
+            return res.sort((a,b)=>Number(a.price)- Number(b.price));    
+        case "price-desc" :
+            return res.sort((a,b)=>Number(b.price)- Number(a.price));   
+            
+        case "qty-asc":
+            return res.sort((a,b)=> Number(a.quantity) - Number(b.quantity));  
+        case "qty-desc":
+            return res.sort((a,b)=> Number(b.quantity) - Number(a.quantity));   
+            
+        default:
+            return res;    
+    }
+}
