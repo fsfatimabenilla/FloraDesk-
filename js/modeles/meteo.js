@@ -22,7 +22,6 @@ export function afficheMeteo(ville, weather) {
     vente.textContent = weather.wind_speed_10m;
     precipitations.textContent = weather.precipitation;
 
-    weatherSection.classList.remove("hidden");
 }
 
 
@@ -46,8 +45,8 @@ export async function recherchMeteo(ville) {
          mssgWeather.textContent = "Météo mise à jour avec succès.";
 
     } catch (e) {
+        
         console.log(e);
-        weatherSection.classList.add("hidden");
         if (e.message === "CITY_NOT_FOUND") {
             mssgWeather.textContent = "Ville introuvable.";
         } else {
@@ -65,4 +64,6 @@ if (meteoSauvegardee) {
         meteoSauvegardee.ville,
         meteoSauvegardee.meteo
     );
-}
+}else{
+        recherchMeteo("Safi");
+    }
