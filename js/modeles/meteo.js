@@ -29,7 +29,13 @@ export function afficheMeteo(ville, weather) {
 export async function recherchMeteo(ville) {
 
     try {
-
+        const regexCity = /^[A-Za-zÀ-ÿ\s]+$/;
+         if(!regexCity.test(ville.trim())){
+            mssgWeather.textContent = "Le nom du ville doit contenir uniquement des lettres !"
+            mssgWeather.classList.remove("text-green-600");
+            mssgWeather.classList.add("text-red-500");
+            return ;
+         }
         mssgWeather.textContent = "Chargement...";
 
         const location = await getCityCoordinates(ville);
