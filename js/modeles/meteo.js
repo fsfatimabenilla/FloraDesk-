@@ -12,16 +12,29 @@ import {
     temperature,
     vente,
     precipitations,
-    
+    conseil
 
 } from "./donnes_initial.js";
 
+function getIrrigationAdvice(temperature, precipitation) {
+  if (precipitation > 0) {
+    return "Des précipitations sont enregistrées actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+  }
+
+  if (temperature >= 30) {
+    return "Temps chaud : surveillez l'humidité du sol. Si nécessaire, privilégiez un arrosage tôt le matin ou en soirée.";
+  }
+
+  return "Aucune précipitation enregistrée actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+}
 
 export function afficheMeteo(ville, weather) {
     cityName.textContent = ville;
     temperature.textContent = weather.temperature_2m;
     vente.textContent = weather.wind_speed_10m;
     precipitations.textContent = weather.precipitation;
+    conseil.textContent = getIrrigationAdvice(weather.temperature_2m,
+    weather.precipitation);
 
 }
 

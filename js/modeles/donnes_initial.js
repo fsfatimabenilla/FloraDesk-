@@ -42,3 +42,4 @@ export const temperature = document.querySelector("#temperature");
 export const vente = document.querySelector("#vent");
 export const precipitations = document.querySelector("#precipitations");
 export const weatherSection = document.querySelector("#section-meteo");
+export const conseil = document.querySelector("#conseil");

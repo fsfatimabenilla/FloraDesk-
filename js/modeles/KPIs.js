@@ -1,5 +1,5 @@
 import { reference, qteGlobal , valeurFinance ,} from "./donnes_initial.js";
-import { plantes , planteCopie } from "./plantes.js";
+import { planteCopie } from "./plantes.js";
 
 export function KPIs(){
     const references = planteCopie.filter(plante => plante.quantity > 0).length;
