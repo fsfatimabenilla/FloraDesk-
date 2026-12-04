@@ -12,7 +12,8 @@ import {
     temperature,
     vente,
     precipitations,
-    weatherSection
+    cityInput
+
 } from "./donnes_initial.js";
 
 
@@ -28,6 +29,7 @@ export function afficheMeteo(ville, weather) {
 export async function recherchMeteo(ville) {
 
     try {
+
         mssgWeather.textContent = "Chargement...";
 
         const location = await getCityCoordinates(ville);
@@ -54,7 +56,13 @@ export async function recherchMeteo(ville) {
         }
         mssgWeather.classList.remove("text-green-600");
         mssgWeather.classList.add("text-red-500");
+
+        
     }
+    setTimeout(() => {
+                    mssgWeather.textContent = "";
+                }, 3000);
+
 }
 
 

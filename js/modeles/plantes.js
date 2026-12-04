@@ -45,7 +45,7 @@ export async function afficherPlantes() {
     listePlantes.innerHTML = "";
     if (planteCopie.length === 0) {
     listePlantes.innerHTML = `
-        <p class="text-center text-[#B5683F] py-8">
+        <p class="text-center text-[#991B1B] py-8">
             Aucune plante trouvée !
         </p>
     `;
@@ -66,7 +66,7 @@ export async function afficherPlantes() {
              class="w-full h-52 object-cover">
 
         ${plante.quantity <= 5 ? `
-            <span class="absolute top-2 right-2 bg-[#B5683F] text-white text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="absolute top-2 right-2 bg-[#E05252] text-white text-xs font-semibold px-3 py-1 rounded-full">
                 Stock critique
             </span>
         ` : ""}
@@ -152,7 +152,10 @@ if (!regexNom.test(nom.value.trim())) {
         nom.value.trim() === "" ||
         cat.value === "" ||
         prix.value === "" ||
-        qte.value === ""
+        qte.value === "" ||
+        nomSci.value === "" ||
+        expo.value === "" ||
+        arrosage.value === ""
     ) {
         message.textContent = "Remplir tous les champs !";
         return;
@@ -177,10 +180,10 @@ if (!regexNom.test(nom.value.trim())) {
         if (!plante) return;
 
         plante.name = nom.value.trim();
-        plante.scientificName = nomSci.value.trim();   // NOUVEAU
+        plante.scientificName = nomSci.value.trim();   
         plante.category = cat.value;
-        plante.exposition = expo.value;                // NOUVEAU
-        plante.watering = arrosage.value;              // NOUVEAU
+        plante.exposition = expo.value;                
+        plante.watering = arrosage.value;             
         plante.price = Number(prix.value);
         plante.quantity = Number(qte.value);
 
@@ -196,7 +199,7 @@ if (!regexNom.test(nom.value.trim())) {
         afficherPlantes();
 
         messageSuc.textContent = "Modification avec succès !";
-        messageSuc.className = "text-sm font-semibold text-[#2F4F3A]";
+        messageSuc.className = "text-sm font-semibold text-[#166534]";
 
         setTimeout(() => {
             messageSuc.textContent = "";
@@ -261,7 +264,6 @@ export function updatePlante(id) {
 
 export function deletModal(plante) {
 
-    // Modal
     const modal = document.createElement("div");
     modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4";
 
@@ -276,7 +278,6 @@ export function deletModal(plante) {
     messageModal.className = "text-sm text-[#6B6550]";
     messageModal.textContent = `Voulez-vous vraiment supprimer ${plante.name} ?`;
 
-    // Buttons
     const cntBtn = document.createElement("div");
     cntBtn.className = "flex justify-end gap-2";
 
@@ -296,12 +297,10 @@ export function deletModal(plante) {
 
     document.body.append(modal);
 
-    // Annuler
     annuleBtn.addEventListener("click", () => {
         modal.remove();
     });
      
-    // Confirmer la suppression
     deleteBtn.addEventListener("click", () => {
 
         planteCopie = planteCopie.filter(
@@ -313,7 +312,7 @@ export function deletModal(plante) {
         afficherPlantes();
 
         messageSuc.textContent = "Plante supprimée avec succès !";
-        messageSuc.className = "text-sm font-semibold text-[#2F4F3A]";
+        messageSuc.className = "text-sm font-semibold text-[#991B1B]";
 
         setTimeout(() => {
             messageSuc.textContent = "";

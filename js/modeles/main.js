@@ -6,7 +6,6 @@ import { fermerModale , ouvrirModale , afficherPlantes ,addPlante ,
     updatePlante , deletModal , planteCopie   , filtrerPlantes
 } from "./plantes.js";
 import { recherchMeteo } from "./meteo.js";
-// import { getPlantes } from "../api/chPlantes.js";
 
 fermer.addEventListener("click", fermerModale);
 annuler.addEventListener("click", fermerModale);
@@ -45,12 +44,6 @@ triPlante.addEventListener("change", () => {
     filtrerPlantes(search.value, filtreCategorie.value, triPlante.value);
 });
 
-// btnChercher.addEventListener("click", async ()=>{
-//   const res = await  getCityCoordinates("safi");
-//   const resw = await getWeather(res.latitude , res.longitude);
-//   console.log(resw);
-//   console.log(res);
-// })
 
 weatherForm.addEventListener("submit", (e) =>{
     e.preventDefault();

@@ -5,7 +5,7 @@ section {
 body:has(#dashboard:target) .l-dash,
 body:has(#plantes:target) .l-plante,
 body:has(#meteo:target) .l-meteo {
-    color: #166534;
+    color: #667e6f;
     font-weight: bold;
     border-bottom: 2px solid #15803d;
     padding-bottom: 4px;

@@ -1,5 +1,4 @@
-import { pagination , search } from "./donnes_initial.js";
-import { planteCopie , plantes , afficherPlantes } from "./plantes.js";
+import { pagination  } from "./donnes_initial.js";
 
 let pageActuelle = 1;
 const plantesParPage = 15;
