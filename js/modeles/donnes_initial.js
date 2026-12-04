@@ -25,6 +25,10 @@ export const valeurFinance = document.querySelector("#val-finance");
 export const titleModal = document.querySelector("#tit-modal");
 export const btnValide = document.querySelector("#ajouter");
 
+export const nomSci = document.getElementById("nom-sci");
+export const expo = document.getElementById("expo");
+export const arrosage = document.getElementById("arrosage");
+
 export const pagination = document.querySelector("#pagination");
 export const search = document.querySelector("#recherche");
 export const filtreCategorie = document.querySelector("#filtre-cat");

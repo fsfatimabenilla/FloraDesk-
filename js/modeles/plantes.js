@@ -1,7 +1,7 @@
 import { modale , listePlantes , nom , img, formulaire , cat , prix , qte ,
    message ,messageSuc , mssgPriceError, mssgQteError , titleModal,btnValide,
-   mssgErr , pagination
-   
+   mssgErr , pagination ,
+   nomSci , expo , arrosage   
  } from "./donnes_initial.js";
  import { KPIs } from "./KPIs.js";
 import { getPlantes } from "../api/chPlantes.js";
@@ -29,6 +29,9 @@ export function fermerModale() {
 
     titleModal.textContent = "Ajouter une plante";
     btnValide.textContent = "Ajouter";
+
+    planteModifier = null;
+    formulaire.reset();
 }
 
 
@@ -42,7 +45,7 @@ export async function afficherPlantes() {
     listePlantes.innerHTML = "";
     if (planteCopie.length === 0) {
     listePlantes.innerHTML = `
-        <p class="text-center text-red-500  py-8">
+        <p class="text-center text-[#B5683F] py-8">
             Aucune plante trouvée !
         </p>
     `;
@@ -54,63 +57,80 @@ export async function afficherPlantes() {
 
     getPlantesPage(planteCopie).forEach(plante => {
 
-        listePlantes.innerHTML += `
-            <div class="bg-white rounded-2xl shadow-sm border border-stone-100">
+        listePlantes.innerHTML += 
+`
+<div class="bg-[#FFFDF7] rounded-2xl border border-[#D9D2BE] overflow-hidden">
 
-            <div class="relative">
-                    <img src="${plante.image}" alt="${plante.name}"
-                         class="w-full h-52 object-contain">
+    <div class="relative bg-[#EDE7D3]">
+        <img src="${plante.image}" alt="${plante.name}"
+             class="w-full h-52 object-cover">
 
-                    ${plante.quantity <= 5 ? `
-                        <span class="absolute top-2 right-2 bg-red-500  px-3 py-1 rounded-full">
-                            Stock critique
-                        </span>
-                    ` : ""}
-                </div>
+        ${plante.quantity <= 5 ? `
+            <span class="absolute top-2 right-2 bg-[#B5683F] text-white text-xs font-semibold px-3 py-1 rounded-full">
+                Stock critique
+            </span>
+        ` : ""}
+    </div>
 
-                <div class="p-5">
+    <div class="p-5">
 
-                    <div class="flex justify-between items-center gap-2">
-                        <h3 class="text-xl font-bold text-green-900">
-                            ${plante.name}
-                        </h3>
+        <div class="flex justify-between items-start gap-2">
+            <div>
+                <h3 class="text-xl font-bold text-[#2F4F3A]">
+                    ${plante.name}
+                </h3>
+                <p class="text-sm italic text-[#6B6550] mt-1">
+                    ${plante.scientificName || "—"}
+                </p>
+            </div>
 
-                        <span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">
-                            ${plante.category}
-                        </span>
-                    </div>
+            <span class="bg-[#DCE6D2] text-[#2F4F3A] text-xs px-3 py-1 rounded-full whitespace-nowrap">
+                ${plante.category}
+            </span>
+        </div>
 
-                    <p class="text-stone-500 mt-3">
-                        Prix : ${plante.price} DH
-                    </p>
+        <div class="grid grid-cols-2 gap-3 mt-4 text-sm">
+            <div>
+                <p class="text-xs text-[#6B6550]">Exposition</p>
+                <p class="font-semibold text-[#2F4F3A]">${plante.exposition || "—"}</p>
+            </div>
+            <div>
+                <p class="text-xs text-[#6B6550]">Arrosage</p>
+                <p class="font-semibold text-[#2F4F3A]">${plante.watering || "—"}</p>
+            </div>
+        </div>
 
+        <div class="flex justify-between items-center mt-4 pt-4 border-t border-[#E6DFCB]">
+            <p class="text-lg font-bold text-[#B5683F]">
+                ${plante.price} DH
+            </p>
+            <p class="text-sm text-[#6B6550]">
+                Stock : ${plante.quantity} unités
+            </p>
+        </div>
 
-                    <p class="text-stone-500 mt-1">
-                        Stock : ${plante.quantity} unités
-                    </p>
+        <p class="${plante.quantity > 0 ? 'text-[#4F7A52]' : 'text-red-600'} text-sm mt-2">
+            ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
+        </p>
 
-                    <p class="${plante.quantity > 0 ? 'text-green-600' : 'text-red-600'} text-sm mt-2">
-                     ${plante.quantity > 0 ? "Disponible" : "Indisponible"}
-                    </p>
+        <div class="mt-5 flex items-center gap-2 border-t border-[#E6DFCB] pt-4">
 
-
-
-            <div class="mt-5 flex items-center gap-2 border-t border-stone-100 pt-4">
-
-              <button
-                type="button" data-id="${plante.id}"  class="btn-modifier flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700  hover:bg-stone-50 ">
+            <button type="button" data-id="${plante.id}"
+                class="btn-modifier flex-1 rounded-xl border border-[#D9D2BE] bg-[#FFFDF7] px-3 py-2 text-xs font-semibold text-[#2F4F3A] hover:bg-[#EDE7D3]">
                 Modifier
-              </button>
+            </button>
 
-              <button
-                type="button" data-id="${plante.id}" class="btn-supprimer rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700  hover:bg-red-100 " >
-                Supprimer</button>
+            <button type="button" data-id="${plante.id}"
+                class="btn-supprimer rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-100">
+                Supprimer
+            </button>
 
-            </div>
+        </div>
 
-                </div>
-            </div>
-        `;
+    </div>
+</div>
+`;
+
     });
     afficherPagination(planteCopie.length, afficherPlantes);
     KPIs(planteCopie);
@@ -157,7 +177,10 @@ if (!regexNom.test(nom.value.trim())) {
         if (!plante) return;
 
         plante.name = nom.value.trim();
+        plante.scientificName = nomSci.value.trim();   // NOUVEAU
         plante.category = cat.value;
+        plante.exposition = expo.value;                // NOUVEAU
+        plante.watering = arrosage.value;              // NOUVEAU
         plante.price = Number(prix.value);
         plante.quantity = Number(qte.value);
 
@@ -173,7 +196,7 @@ if (!regexNom.test(nom.value.trim())) {
         afficherPlantes();
 
         messageSuc.textContent = "Modification avec succès !";
-        messageSuc.className = "text-sm font-semibold text-green-700";
+        messageSuc.className = "text-sm font-semibold text-[#2F4F3A]";
 
         setTimeout(() => {
             messageSuc.textContent = "";
@@ -193,7 +216,10 @@ if (!regexNom.test(nom.value.trim())) {
     const nvPlante = {
         id: Date.now(),
         name: nom.value.trim(),
+        scientificName: nomSci.value.trim(),   
         category: cat.value,
+        exposition: expo.value,                
+        watering: arrosage.value,              
         price: Number(prix.value),
         quantity: Number(qte.value),
         image: URL.createObjectURL(pic)
@@ -206,7 +232,7 @@ if (!regexNom.test(nom.value.trim())) {
     afficherPlantes();
 
     messageSuc.textContent = "Plante ajoutée avec succès !";
-    messageSuc.className = "text-sm font-semibold text-green-700";
+    messageSuc.className = "text-sm font-semibold text-[#2F4F3A]";
 
     setTimeout(() => {
         messageSuc.textContent = "";
@@ -220,7 +246,10 @@ export function updatePlante(id) {
     planteModifier = plante.id;
 
     nom.value = plante.name;
+    nomSci.value = plante.scientificName || "";    
     cat.value = plante.category;
+    expo.value = plante.exposition || "";          
+    arrosage.value = plante.watering || "";        
     prix.value = plante.price;
     qte.value = plante.quantity;
 
@@ -237,14 +266,14 @@ export function deletModal(plante) {
     modal.className = "fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4";
 
     const contenu = document.createElement("div");
-    contenu.className = "w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-xl";
+    contenu.className = "w-full max-w-md space-y-4 rounded-2xl border border-[#D9D2BE] bg-[#F5F1E6] p-6";
 
     const title = document.createElement("h2");
-    title.className = "text-xl font-bold text-green-900";
+    title.className = "text-xl font-bold text-[#2F4F3A]";
     title.textContent = "Supprimer cette plante";
 
     const messageModal = document.createElement("p");
-    messageModal.className = "text-sm text-slate-600";
+    messageModal.className = "text-sm text-[#6B6550]";
     messageModal.textContent = `Voulez-vous vraiment supprimer ${plante.name} ?`;
 
     // Buttons
@@ -252,12 +281,12 @@ export function deletModal(plante) {
     cntBtn.className = "flex justify-end gap-2";
 
     const annuleBtn = document.createElement("button");
-    annuleBtn.className = "rounded-xl border px-4 py-2";
+    annuleBtn.className = "rounded-xl border border-[#D9D2BE] px-4 py-2 text-[#2F4F3A] hover:bg-[#EDE7D3]";
     annuleBtn.textContent = "Annuler";
     annuleBtn.type = "button";
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.className = "rounded-xl bg-red-500 px-4 py-2 text-white";
+    deleteBtn.className = "rounded-xl bg-red-600 px-4 py-2 text-white hover:bg-red-700";
     deleteBtn.textContent = "Supprimer";
     deleteBtn.type = "button";
 
@@ -284,7 +313,7 @@ export function deletModal(plante) {
         afficherPlantes();
 
         messageSuc.textContent = "Plante supprimée avec succès !";
-        messageSuc.className = "text-sm font-semibold text-green-700";
+        messageSuc.className = "text-sm font-semibold text-[#2F4F3A]";
 
         setTimeout(() => {
             messageSuc.textContent = "";
