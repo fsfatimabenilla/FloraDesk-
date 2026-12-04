@@ -12,7 +12,7 @@ import {
     temperature,
     vente,
     precipitations,
-    cityInput
+    
 
 } from "./donnes_initial.js";
 
