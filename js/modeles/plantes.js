@@ -17,7 +17,7 @@ let charge = false ;
 export function ouvrirModale(){
     modale.classList.remove("hidden");
     modale.classList.add("flex");
-
+    
 }
 export function fermerModale() {
     modale.classList.add("hidden");
