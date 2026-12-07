@@ -328,8 +328,9 @@ export function recherch(value) {
 
 export function filtrerPlantes(nom, categorie, choix) {
     const resultat = plantes.filter(p => {
-        const rechercheNom = p.name.toLowerCase().includes(nom.toLowerCase());
-
+const rechercheNom =
+    p.name.toLowerCase().includes(nom.toLowerCase()) ||
+    (p.scientificName || "").toLowerCase().includes(nom.toLowerCase());
         const rechercheCategorie = categorie === "" || p.category.toLowerCase() === categorie.toLowerCase();
         return rechercheNom && rechercheCategorie;
     });
