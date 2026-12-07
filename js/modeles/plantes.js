@@ -154,9 +154,8 @@ if (!regexNom.test(nom.value.trim())) {
         prix.value === "" ||
         qte.value === "" ||
         nomSci.value === "" ||
-        expo.value === "" ||
-        arrosage.value === ""
-    ) {
+        expo.value === "" 
+        ) {
         message.textContent = "Remplir tous les champs !";
         return;
     }
